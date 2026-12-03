@@ -147,7 +147,7 @@ body.fancy #content h2::before { content: "## "; color: var(--c-project); }
 .courses li { padding: 4px 0; border-bottom: 1px dashed var(--line); }
 .courses .code { display: inline-block; min-width: 118px; font: 13px/1.6 var(--mono); color: var(--c-project); }
 .courses .code a { color: inherit; }
-.courses .grade { margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font: 600 12px/1.6 var(--mono); }
+.courses .grade, .course-groups .grade { margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font: 600 12px/1.6 var(--mono); }
 #coursework h3 { margin: 18px 0 8px; font: 600 13px/1.4 var(--mono); color: var(--muted); }
 
 /* plain view: table of contents in a sticky left column (a scrollable row on small screens) */
@@ -178,7 +178,7 @@ body:not(.fancy) #content > .toc {
 .toc a:hover { color: var(--fg); }
 .toc a[aria-current="true"] { color: var(--fg); border-left-color: var(--fg); font-weight: 600; }
 @media (max-width: 860px) {
-  body:not(.fancy) #content { display: block; }
+  body:not(.fancy) #content { display: flex; flex-direction: column; }
   body:not(.fancy) #content > .toc {
     position: sticky;
     top: 49px;
@@ -417,4 +417,59 @@ body.fancy .timeline-section { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .show, .dot { transition: none; }
+}
+
+/* education: one dot per school joined by a line, like a vertical timeline */
+#education .entry { position: relative; padding-left: 30px; }
+#education .entry::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-oss);
+}
+#education .entry:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  bottom: -27px; /* down to the next dot: .entry margin-bottom (22px) + dot offset (5px) */
+  left: 6px;
+  width: 2px;
+  background: var(--c-oss);
+}
+
+/* relevant coursework: bold category, then a comma-separated list */
+.course-groups { margin: 4px 0 2px; padding-left: 20px; }
+.course-groups li { margin: 3px 0; padding: 0; border: 0; }
+.course-groups strong { font-weight: 600; }
+
+/* education logos: a column between the timeline dot and the school name */
+#education .entry { grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 14px; }
+#education .entry > .logo {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+#education .entry > h3, #education .entry > .meta { grid-column: 2; }
+#education .entry > .when { grid-column: 3; }
+#education .entry > ul, #education .entry > .tags { grid-column: 2 / -1; }
+@media (max-width: 560px) {
+  #education .entry > .when { grid-column: 2; grid-row: auto; }
+}
+
+/* plain view: Relevant Coursework sits directly under Education */
+body:not(.fancy) #content > #coursework { order: 1; }
+body:not(.fancy) #content > #awards,
+body:not(.fancy) #content > #community,
+body:not(.fancy) #content > #skills { order: 2; }
+@media (max-width: 860px) {
+  /* in the flex column the toc row must span the width, not size itself to its links */
+  body:not(.fancy) #content > .toc { align-self: stretch; min-width: 0; }
 }

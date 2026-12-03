@@ -41,7 +41,7 @@
         titleHTML: el.querySelector("h3").innerHTML,
         when: el.querySelector(".when").textContent.trim(),
         meta: [".meta", ".where"].map((sel) => el.querySelector(sel)?.innerHTML.trim()).filter(Boolean).join(" · "),
-        bullets: [...el.querySelectorAll("ul > li")].map((li) => ({
+        bullets: [...el.querySelectorAll(":scope > ul > li")].map((li) => ({
           html: li.innerHTML.trim(),
           short: li.dataset.short || li.textContent.trim(),
           commit: li.dataset.commit || "", // set → this bullet gets its own commit on the branch
@@ -475,7 +475,7 @@ ${e.tags.map((t) => `<span class="d-add">+${esc(t)}</span>`).join("\n")}</pre>`
     const skills = () => [...document.querySelectorAll("#skills dt")]
       .map((dt) => line(`${k(dt.textContent.padEnd(24))}${esc(dt.nextElementSibling.textContent.replace(/\s+/g, " ").trim())}`))
       .join("");
-    const courseNames = () => [...document.querySelectorAll("#coursework .courses li")]
+    const courseNames = (sel = "#content .entry .course-groups > li, #coursework .courses li") => [...document.querySelectorAll(sel)]
       .map((li) => li.textContent.replace(/\s+/g, " ").trim());
     const inProgress = () => branches.filter((b) => !b.merge)
       .map((b) => ({ name: b.name, note: b.entry.title, until: b.entry.ongoing ? "" : `, until ${isoOf(b.entry.end)}` }))
@@ -596,7 +596,7 @@ ${e.tags.map((t) => `<span class="d-add">+${esc(t)}</span>`).join("\n")}</pre>`
             count++;
           }
         }
-        for (const name of courseNames()) {
+        for (const name of courseNames("#coursework .courses li")) {
           const hit = highlight(name, needle);
           if (hit) {
             blocks.push(line(`<span class="c-hash">coursework/</span>${hit}`));

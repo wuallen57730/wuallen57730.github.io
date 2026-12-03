@@ -53,3 +53,5 @@ To preview, open `index.html` directly or run `python -m http.server 8000` in th
   other personal details, including the meta tags and structured data) and the photo in `assets/`
   are © Yu-Chen (Lima) WU. All rights reserved: they are not covered by the MIT License and may
   not be reused. If you fork this, please replace them with your own.
+- **School logos** (`assets/hkust.svg`, `assets/hsnu.svg`) belong to HKUST and HSNU and are not
+  covered by the MIT License either.
