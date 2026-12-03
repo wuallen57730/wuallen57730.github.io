@@ -332,18 +332,39 @@
             </p>
             <p class="where">HKUST CSE</p>
             <ul>
-              <li data-short="LeRobot stack: teleop data → policy → robot">
-                Building an end-to-end manipulation stack on the SO-ARM101 arm
-                with LeRobot, covering teleoperated data collection, policy
-                training, and on-robot deployment.
-              </li>
-            <li data-short="teleop demo for 130+ students (COMP1945)">
-              Demonstrated SO-101 teleoperation to <strong>130+</strong>
-              students in COMP1945 and guided them to teleoperate the arms to
-              fold a towel in half twice.
+            <li data-short="bimanual LeRobot stack: 2 arms, 3 cameras">
+              Built an end-to-end bimanual manipulation stack with LeRobot on two
+              SO-ARM101 arms and three cameras, covering teleoperated data
+              collection, policy training and on-robot deployment, for a two-fold
+              towel-folding task.
             </li>
-            </ul>
-            <p class="tags">LeRobot</p>
+            <li data-short="120 demos, 0–6 stage eval; ACT / SmolVLA 16/30">
+              Collected <strong>120</strong> teleoperated demonstrations and
+              designed an evaluation protocol with a 0–6 stage score and strict
+              success measured from perspective-corrected towel area. In the first
+              70 robot trials, ACT and SmolVLA each succeeded in
+              <strong>16/30</strong> trials on the trained towels.
+            </li>
+            <li data-short="ACT vs SmolVLA vs π0.5 (FSDP, 4× RTX 4090)">
+              Fine-tuned and compared ACT, SmolVLA (three freezing ablations) and
+              π0.5 (<strong>4.1B</strong> parameters, full fine-tuning with FSDP on
+              4× RTX 4090). Ran controlled ablations on image augmentation, data
+              diversity vs. quantity and idle-frame trimming, with batch size,
+              steps and schedule matched across models.
+            </li>
+            <li data-short="metadata bug fix, tooling, release on Hugging Face">
+              Found and fixed a dataset metadata bug that over-sampled half of the
+              demonstrations. Built tools for camera alignment, towel-area
+              measurement and DAgger-style weighted training, and released the
+              datasets and models on Hugging Face.
+            </li>
+            <li data-short="teleop demo for 130+ students (COMP1945)">
+              Demonstrated SO-101 teleoperation to <strong>130+</strong> students
+              in COMP1945 and guided them to fold a towel in half twice with the
+              arms.
+            </li>
+          </ul>
+          <p class="tags">LeRobot, PyTorch, Hugging Face, imitation learning (ACT / SmolVLA / π0.5), FSDP / multi-GPU training</p>
           </article>
 
           <article
